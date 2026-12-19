@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "Cooperative member account and personal profile",
+      "type": "object",
+      "properties": {
+        "membershipNumber": { "type": "string" },
+        "sfaclDigitalId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "citizenshipNo": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "groupNumber": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "accountOpenDate": { "type": "string" },
+        "shareBalance": { "type": "number" },
+        "totalSavings": { "type": "number" },
+        "totalLoan": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["membershipNumber", "fullName", "mobile", "userId"]
+    },
+    "DayBookEntry": {
+      "title": "DayBookEntry",
+      "description": "Cash in or cash out financial register transaction",
+      "type": "object",
+      "properties": {
+        "entryNo": { "type": "string" },
+        "voucherNo": { "type": "string" },
+        "date": { "type": "string" },
+        "entryType": { "type": "string" },
+        "category": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "particulars": { "type": "string" },
+        "amount": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["voucherNo", "entryType", "amount", "userId"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Loan application or active disbursement record",
+      "type": "object",
+      "properties": {
+        "loanNumber": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "loanType": { "type": "string" },
+        "requestedAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["loanNumber", "loanType", "requestedAmount", "status", "userId"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Cooperative members profile collection"
+    },
+    "/daybook/{entryId}": {
+      "schema": { "$ref": "#/entities/DayBookEntry" },
+      "description": "Daybook cash register transactions"
+    },
+    "/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/Loan" },
+      "description": "Loan management records"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sana Kishan Krishi Sahakari Sanstha Ltd.",
+  "description": "Cooperative Banking Management System and Mobile App for Sana Kishan (Pheta-01, Bara, Nepal)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
